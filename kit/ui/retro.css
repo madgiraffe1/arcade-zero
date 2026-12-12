@@ -1,0 +1,73 @@
+/* Import once. The game owns placement and --px, the displayed size of a border pixel. */
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("./fusion-pixel-12px-monospaced-zh_hans.ttf.woff2") format("woff2");
+  font-display: swap;
+}
+[data-machine] {
+  --px: 2px;
+  --paper: #fff8dd;
+  --ink: #0a1432;
+  --panel: #16295a;
+  --accent: #ffcd44;
+  --edge: #79e8ff;
+  --face: "Fusion Pixel", monospace;
+  font: 24px/1.15 var(--face);
+  color: var(--paper);
+  font-synthesis: none;
+}
+[data-machine="arcade"] {
+  --panel: #281933; --accent: #ffbe26; --edge: #ff6a46;
+  letter-spacing: .04em;
+}
+[data-machine="md"] {
+  --panel: #201450; --accent: #ffe636; --edge: #1af2d4;
+}
+[data-machine="saturn"] {
+  --panel: #232335; --accent: #efcd93; --edge: #aed2cb;
+  letter-spacing: .06em;
+}
+[data-machine="hd2d"] {
+  --panel: #16282ae8; --accent: #ffdc93; --edge: #a1d2ba;
+  --face: "Songti SC", serif;
+}
+.retro-window {
+  border: calc(5 * var(--px)) solid var(--ink);
+  border-image: url("./frame.svg") 5 stretch;
+  background: var(--panel);
+  background-clip: padding-box;
+  color: var(--paper);
+  filter: drop-shadow(var(--px) calc(2 * var(--px)) 0 #060d20ac);
+}
+[data-machine="md"] .retro-window { border-image: none; border: var(--px) solid var(--edge); outline: var(--px) solid var(--ink); }
+[data-machine="arcade"] .retro-window { border-image: none; border: calc(2 * var(--px)) solid var(--accent); box-shadow: inset 0 calc(-3 * var(--px)) var(--edge); }
+[data-machine="saturn"] .retro-window, [data-machine="hd2d"] .retro-window {
+  border-image: none; border: var(--px) double var(--accent); outline: var(--px) solid var(--ink);
+  box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--panel), inset 0 0 0 calc(3 * var(--px)) var(--edge);
+}
+.retro-digits { font: inherit; font-family: "Fusion Pixel", monospace; font-variant-numeric: tabular-nums; }
+.retro-portrait { aspect-ratio: 1; flex: none; background-color: var(--ink); outline: var(--px) solid var(--edge); image-rendering: pixelated; }
+.retro-meter { background: var(--ink); position: relative; height: .63em; border: var(--px) solid var(--ink); }
+.retro-meter > * { display: block; height: 100%; background: var(--fill, #56efa6); box-shadow: inset 0 var(--px) #ffffff88, inset 0 calc(-1 * var(--px)) #08102a44; }
+.retro-meter::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - var(--px)), #09132988 calc(10% - var(--px)) 10%); }
+.retro-dialogue { display: flex; align-items: center; gap: .8em; padding: .35em .6em; line-height: 1.3; }
+.retro-forecast { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5em; }
+.retro-tally { display: grid; grid-template-columns: 1fr 1fr; gap: .25em 1em; }
+.retro-menu button {
+  position: relative; font: inherit; text-align: left; background: transparent; color: inherit;
+  border: none; padding: .2em .45em .2em 1.2em; cursor: pointer;
+}
+.retro-menu button:enabled:active { transform: translateY(var(--px)); }
+.retro-menu button:disabled { color: #9caccd; cursor: default; }
+.retro-menu button[data-cursor] {
+  background: var(--accent); color: var(--ink); text-shadow: none; outline: none;
+  box-shadow: inset 0 var(--px) #fff5ac, inset 0 calc(-1 * var(--px)) #cb8121;
+}
+.retro-menu button[data-cursor]::before {
+  content: ""; position: absolute; top: calc(50% - .32em); left: .32em; width: .56em; height: .64em;
+  background: var(--ink); clip-path: polygon(0 0,35% 0,35% 16%,66% 16%,66% 33%,100% 33%,100% 67%,66% 67%,66% 84%,35% 84%,35% 100%,0 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .retro-menu button[data-cursor]::before { animation: retro-tick .6s steps(2,end) infinite alternate; }
+  @keyframes retro-tick { to { transform: translateX(calc(2 * var(--px))); } }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "ARCADE ZERO · 零号机厅"
+  short_description: "制作和打磨复古街机、掌机与土星风格的 2D 和 2.5D 网页游戏"
+  icon_small: "./assets/zero.svg"
+  icon_large: "./assets/zero.svg"
+  brand_color: "#FF8915"
+  default_prompt: "用 $arcade-zero 做一屏原创 GBA 风格的横版跳跃游戏，让我能坐升降台过山谷、打开宝箱并从存档点重试。"

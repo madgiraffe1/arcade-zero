@@ -1,0 +1,36 @@
+/* Compact party rails for exploration and turn-based combat.
+   Place the roster across a free edge, away from the player formation. */
+.hud-party {
+  display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: calc(3 * var(--u)); width: calc(var(--cols, 2) * 181 * var(--u));
+}
+.hud-party > * {
+  display: flex; align-items: center; gap: .42em;
+  box-shadow: inset 0 0 0 var(--u) #ffffff3b;
+  background: var(--panel); color: var(--paper); padding: .32em .45em;
+  font-size: .88em; font-variant-numeric: tabular-nums; min-width: 0;
+}
+.hud-party > .active {
+  color: var(--ink); background: var(--gold);
+  box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--paper);
+}
+.hud-party > .ko { opacity: .72; filter: grayscale(1); }
+.hud-party > * > :last-child { flex: 1; min-width: 0; }
+.hud-face {
+  width: 2.85em; aspect-ratio: 1; flex: none;
+  image-rendering: pixelated; background-color: var(--ink);
+  border: var(--u) solid var(--trim);
+}
+.hud-pair { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
+.hud-party .hud-track { height: .42em; border-width: var(--u); outline: 0; }
+.hud-party .hud-track > * { box-shadow: none; }
+.hud-party .hud-track + .hud-track { margin-top: .18em; }
+.hud-command {
+  --cols: 2;
+  width: min(48%, calc(462 * var(--u))); padding: .62em; pointer-events: auto;
+}
+.hud-command .hud-actions { display: grid; grid-template-columns: repeat(var(--cols),1fr); gap: .25em; }
+.hud-command .hud-action { font-size: .97em; padding: .62em .52em; }
+.hud-command .hud-action [data-detail] { color: var(--trim); margin-left: auto; font-size: .75em; }
+.hud-command .hud-action:is([data-cursor],:focus-visible,:hover):enabled [data-detail] { color: inherit; }
+.hud-command.locked { visibility: hidden; pointer-events: none; }

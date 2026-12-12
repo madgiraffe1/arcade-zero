@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Arcade Zero">
+  <defs>
+    <linearGradient id="coin" x2="0" y2="1">
+      <stop stop-color="#fff9ae"/><stop offset=".46" stop-color="#ffbc17"/>
+      <stop offset=".47" stop-color="#ff8915"/><stop offset="1" stop-color="#ff4432"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="27" fill="#061138"/>
+  <g transform="translate(64,64) skewX(-12)" stroke-linejoin="round">
+    <path d="M0-47A44 47 0 1 0 0 47A44 47 0 1 0 0-47 M0-27A20 27 0 1 1 0 27A20 27 0 1 1 0-27" fill="url(#coin)" stroke="#ffe680" stroke-width="2"/>
+    <path d="M-33 53 15-53H34L-15 53Z" stroke="#061138" stroke-width="7"/>
+    <path d="M-33 53 15-53H34L-15 53Z" fill="url(#coin)" stroke="#fff19a" stroke-width="2"/>
+  </g>
+  <path d="M101 5Q104 23 122 26Q104 28 101 47Q98 29 80 26Q98 23 101 5" fill="white"/>
+</svg>

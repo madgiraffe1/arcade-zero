@@ -1,0 +1,25 @@
+name: Check skill
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Type-check the game kit
+        run: npx --yes --package=typescript@5.9.3 tsc --project tsconfig.json
+      - name: Test scene supports
+        run: node --test kit/scene/Support.test.mjs
+      - name: Check tools and distribution
+        run: |
+          for tool in kit/pack/*.mjs kit/qa/*.mjs scripts/*.mjs; do node --check "$tool"; done
+          git archive --format=zip --prefix=arcade-zero/ --output=arcade-zero.zip HEAD SKILL.md agents assets kit references scripts examples
+          unzip -q arcade-zero.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/arcade-zero"
+          test -s SKILL.md
+          test -s kit/ui/font-licenses.txt
+          node --test kit/scene/Support.test.mjs

@@ -1,0 +1,48 @@
+/* Course and roster selector. One visual axis per choice, one confirm action. */
+.pick-screen {
+  position: fixed; inset: 0; overflow: auto; display: grid; place-items: center; pointer-events: auto;
+  background-size: cover; background-position: center; isolation: isolate; container-type: size;
+  --pick-ink: #0b102b; --pick-gold: #ffda41; --pick-team: #4fe5ff;
+}
+.pick-screen::before { content: ""; position: absolute; inset: 0; background: #070f2ac9; z-index: -1; }
+.pick-board {
+  width: min(94cqw, 166cqh); font: 800 min(1.57cqw, 2.79cqh)/1.2 "PingFang SC",sans-serif;
+  color: white;
+}
+.pick-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.35em; }
+.pick-heading h2 { margin: .12em 0 0; font: 1000 italic 2.05em/1 Impact,sans-serif; color: var(--pick-gold); text-shadow: 0 .11em var(--pick-ink); }
+.pick-heading small { color: var(--pick-team); letter-spacing: .1em; }
+.pick-board button { border: 0; cursor: pointer; font: inherit; color: inherit; }
+.pick-board button:focus-visible { outline: .13em solid white; outline-offset: .15em; }
+.pick-stages { display: flex; gap: .35em; }
+.pick-board [data-st] {
+  color: #e1ebff; background: var(--pick-ink); padding: .8em .68em; border-bottom: .25em solid #475387; font-size: .88em;
+}
+.pick-board [data-st]:is(.active,:hover) { border-color: #ed642f; color: var(--pick-ink); background: var(--pick-gold); }
+.pick-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .55em; }
+.pick-grid .pick-option {
+  background: var(--pick-ink); position: relative; padding: .68em;
+  text-align: left; border-bottom: .28em solid var(--accent); min-width: 0;
+}
+.pick-option.selected { box-shadow: 0 0 0 .22em var(--pick-gold); }
+.pick-option.selected::before {
+  content: "1P ▼"; position: absolute; top: -.84em; left: .6em; z-index: 1;
+  padding: .18em .56em; color: var(--pick-ink); background: var(--pick-gold); font: 1000 italic 1.1em Impact,sans-serif;
+}
+.pick-preview {
+  height: 8.7em; background-color: color-mix(in srgb, var(--accent) 22%, #141838);
+  display: flex; align-items: center; justify-content: space-evenly;
+  border-bottom: .2em solid var(--accent); background-repeat: no-repeat;
+}
+.pick-option:is(:hover,.selected) .pick-preview { background-color: color-mix(in srgb, var(--accent) 45%, #161632); }
+.pick-name { margin: .65em 0 .32em; font-size: 1.02em; color: var(--pick-gold); }
+.pick-info { color: #d2dbff; font-size: .82em; line-height: 1.35; min-height: 3em; }
+.pick-stats { display: grid; gap: .25em; }
+.pick-stats > div { display: flex; align-items: center; gap: .6em; font-size: .85em; }
+.pick-stats i { flex: 1; position: relative; background: #374265; height: .62em; }
+.pick-stats b { display: block; height: 100%; background: var(--accent); }
+.pick-stats i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#0b102b 0 10%); }
+.pick-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1.55em; }
+.pick-foot::before { content: "← → 选择　 ↑ ↓ 切换场地　 Esc 返回"; text-shadow: 0 2px var(--pick-ink); }
+.pick-board .pick-confirm { background: var(--pick-gold); color: var(--pick-ink); padding: .55em 1.45em; font-size: 1.18em; font-style: italic; box-shadow: 0 .22em #ef6421; }
+.pick-confirm:hover { background: white; }
