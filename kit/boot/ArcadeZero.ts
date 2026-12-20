@@ -9,7 +9,7 @@ export function playArcadeZero(stage: HTMLElement, audio: AudioContext | null): 
   screen.height = 9 * scale;
   screen.dataset.arcadeBoot = 'zero';
   screen.setAttribute('role', 'button');
-  screen.setAttribute('aria-label', 'ARCADE ZERO · 零号机厅，点击或按回车跳过');
+  screen.setAttribute('aria-label', 'Skip ARCADE ZERO intro');
   screen.tabIndex = 0;
   Object.assign(screen.style, {
     position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'contain',

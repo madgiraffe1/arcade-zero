@@ -1,8 +1,7 @@
 <p align="center">
-  <img src="docs/media/zero.webp" alt="ARCADE ZERO · 零号机厅" width="100%">
+  <img src="docs/media/zero.webp" alt="ARCADE ZERO — INSERT IDEA. PRESS START." width="100%">
 </p>
 
-<p align="center"><strong>INSERT IDEA. PRESS START.</strong></p>
 <p align="center">给编程智能体的复古游戏制作 Skill，用 TypeScript、WebGL2 和 Web Audio 做能在浏览器里玩的 2D / 2.5D 游戏。</p>
 <p align="center">
   <a href="https://github.com/madgiraffe1/arcade-zero/releases/latest/download/arcade-zero.zip"><strong>下载 Skill</strong></a>　·　

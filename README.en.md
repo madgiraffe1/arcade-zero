@@ -1,5 +1,4 @@
-<p align="center"><img src="docs/media/zero.webp" alt="Arcade Zero" width="100%"></p>
-<p align="center"><strong>INSERT IDEA. PRESS START.</strong></p>
+<p align="center"><img src="docs/media/zero.webp" alt="ARCADE ZERO — INSERT IDEA. PRESS START." width="100%"></p>
 
 Arcade Zero is an agent skill for making retro 2D and 2.5D browser games. It pairs design notes with a TypeScript kit for WebGL2 rendering, Web Audio, menus, collision and scene checks.
 

@@ -43,7 +43,7 @@ description: ARCADE ZERO · 零号机厅。用于制作、评估和打磨原创�
 
 - 用用户指定的游戏目录。以下命令的工作目录是游戏根目录，`src/` 和 `kit/` 同级。先读已有构建命令。新作可用 TypeScript 和 Vite，设置 `base: './'`。多款游戏可以用 `games/<slug>/` 分开存放。
 - 本 Skill 的资源路径以本文件所在目录为准。把随附的 `kit/` 复制进游戏根目录，已有工具包就对比后复用。示例见 [接入说明](references/start.md)。让游戏离开本机的 Skill 安装目录后仍能构建。使用相对 URL 解析公共素材，例如 `new URL('./assets/scenes/valley/', window.location.href)`。
-- 新作默认在首次确认开始时用 [零号机厅开机动画与电子音](references/audio-and-cinema.md) 包装原有开始动作。复用 `kit/boot/ArcadeZero.ts`，播完或跳过自动继续。保留游戏自己的标题、美术和选项。重试、返回标题和关卡直达不重播。已有项目按用户指定范围接入。
+- 新作默认在首次确认开始时用 [零号机厅开机动画与电子音](references/audio-and-cinema.md) 包装原有开始动作。复用 `kit/boot/ArcadeZero.ts`，播完或跳过自动继续。片头只显示主标 **ARCADE ZERO** 和口号 **INSERT IDEA. PRESS START.**，不叠加中文副标题、按钮或操作提示。保留游戏自己的标题、美术和选项。重试、返回标题和关卡直达不重播。已有项目按用户指定范围接入。
 - `kit/gfx/Hd2dRenderer.ts` 提供 WebGL2、实例批处理、相机、色调和可选 GPU 法线。默认保留原生 DPR，可传第 4 个参数锁定内部缓冲尺寸。`retroFilter` 只模拟显示器。动态光、泛光与 [X-RAY](references/lighting-and-xray.md) 按风格使用，调试入口留给 F9 或开发模式。
 - `kit/ui/Hud.ts` 导入共享 `hud.css`，提供像素读数、投影保护区与模态菜单。`Selection.ts` 管理双轴选择或固定画板缩放。队伍与指令布局按需载入 `party.css`。已有点阵窗口沿用 `kit/ui/retro.css` 和 `MenuCursor.ts`。`kit/gfx/SpriteClip.ts` 播放图集姿势，`RigAnimator.ts` 的 `SpringRig` 只补次级运动。`kit/audio/RetroSynth.ts` 负责 WebAudio 与 MML。
 - 写 `assets.spec.json`，从游戏目录执行 `node kit/pack/pack.mjs --spec=assets.spec.json`。检查原图、打包图和实机尺寸的透明边缘、切格、镜像和脚点。保留可复用源与字体许可。

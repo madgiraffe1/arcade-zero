@@ -15,13 +15,13 @@ const glyph = {
   D: 'M0 0H52L69 17V83L52 100H0ZM26 23V77H38L43 72V28L38 23Z',
   E: 'M0 0H65V22H25V39H58V60H25V78H65V100H0Z',
   Z: 'M0 0H72V21L30 77H72V100H-1V79L41 23H0Z',
+  I: 'M0 0H46V19H35V81H46V100H0V81H11V19H0Z',
+  N: 'M0 100V0H23L49 53V0H72V100H49L23 47V100Z',
+  S: 'M16 0H65V22H27L23 26V37L27 40H51L66 55V84L50 100H0V78H39L43 74V64L39 60H15L0 45V16Z',
+  T: 'M0 0H68V23H46V100H22V23H0Z',
+  P: 'M0 100V0H54L68 14V53L54 67H25V100ZM25 22V45H40L43 42V25L40 22Z',
+  '.': 'M0 77H22V100H0Z',
 };
-const chinese = [
-  'M2 0H14V1.5H9V2.3H15.7V6H14V3.8H9V6.6H7V3.8H2V6H.3V2.3H7V1.5H2Z M3 4.7H6V6.2H3Z M10 4.7H13V6.2H10Z M.2 9.4L7 6.8H9L15.8 9.4V11.1L8 8.3L.2 11.1Z M7 9.3H9V10.7H7Z M3 11.1H13V12.4L9.8 14.6L11.6 16H8.6L4.9 13.3H7.8L8.5 13.7L10 12.6H3Z',
-  'M2 0H14V6H2Z M4 1.7V4.3H12V1.7Z M0 7H16V8.8H5L4.5 10.2H14.5L13.5 15L12 16H7V14.3H11.5L12 12H1.6L2.8 8.8H0Z',
-  'M3 0H5V3H7V5H5V6L7 8V11L5 9V16H3V9L0 13V10L2.8 5H0V3H3Z M8 .5H14V13.8H16V15.8H13L12 14.7V2.5H10V10L8 16H5.8L8 9.8Z',
-  'M1 .4H16V2.4H3V10L2 16H0L1 9Z M4 5H16V7H11V14.8L9.8 16H6V14H9V7H4Z',
-];
 
 function gradient(c: Brush, top: number, height: number, stops: [number, string][]) {
   const g = c.createLinearGradient(0, top, 0, top + height);
@@ -150,7 +150,11 @@ export function createLogoRenderer(c: Brush) {
   const zer = letters('ZER', [474, 553, 625]);
   const ring = new Path2D('M750 -3A49 53 0 1 0 750 103A49 53 0 1 0 750 -3 M750 20A22 30 0 1 1 750 80A22 30 0 1 1 750 20');
   const slash = new Path2D('M713 111L768 -11H789L732 111Z');
-  const subtitle = chinese.map(d => new Path2D(d));
+  // INSERT IDEA. PRESS START. Same cut as the wordmark, independent of device fonts.
+  const insert = letters('INSERTIDEA.', [0, 63, 152, 235, 317, 400, 515, 578, 664, 743, 834]);
+  const start = letters('PRESSSTART.', [0, 85, 173, 255, 338, 451, 531, 605, 700, 782, 856]);
+  const ice = gradient(c, 0, 100, [[0, '#ffffff'], [1, '#a1ecff']]);
+  const amber = gradient(c, 0, 100, [[0, '#fff7b4'], [1, '#ffca35']]);
   const chrome = gradient(c, 0, 100, [[0, '#fff'], [.22, '#c7f4ff'], [.48, '#67bfff'], [.49, '#2670dc'], [.54, '#6cb6ff'], [.84, '#ecfeff'], [1, '#9aeaff']]);
   const gold = gradient(c, 0, 100, [[0, '#fffacc'], [.20, '#ffea5d'], [.48, '#ffbf15'], [.49, '#ff8c14'], [.78, '#ff6514'], [1, '#ff3831']]);
 
@@ -188,33 +192,38 @@ export function createLogoRenderer(c: Brush) {
     c.save();
     c.translate(480, 344);
     c.globalAlpha = k;
+    const spread = (1 - k) * 24;
     for (const sign of [-1, 1]) {
       c.save();
       c.scale(sign, 1);
+      c.translate(274 + spread, 0);
       c.transform(1, 0, -0.28, 1, 0, 0);
-      const w = k * 178;
+      const w = k * 83;
       for (const [i, color] of ['#317df7', '#50d9ff', '#fff6b0'].entries()) {
         c.fillStyle = color;
-        c.fillRect(125 + w + i * 11, -7, 7, 14);
+        c.fillRect(4 + w + i * 11, -7, 7, 14);
       }
       c.fillStyle = '#5edaff';
-      c.fillRect(121, -3, w, 3);
+      c.fillRect(0, -3, w, 3);
       c.fillStyle = '#2856b6';
-      c.fillRect(121, 2, w, 2);
+      c.fillRect(0, 2, w, 2);
       c.restore();
     }
-    for (const [i, char] of subtitle.entries()) {
+    // The two phrases glide in on the tail of the coin strike.
+    function phrase(path: Path2D, x: number, face: CanvasGradient, edge: string) {
       c.save();
-      c.translate((i - 1.5) * (53 + (1 - k) * 36) - 17.2, -17);
-      c.scale(2.15, 2.15);
-      c.fillStyle = '#0f48ae';
-      c.translate(0, 1);
-      c.fill(char, 'evenodd');
-      c.translate(0, -1);
-      c.fillStyle = '#deffff';
-      c.fill(char, 'evenodd');
+      c.translate(x, -14 + (1 - k) * 5);
+      c.transform(0.28, 0, -0.032, 0.28, 1.6, 0);
+      c.translate(0, 8);
+      c.fillStyle = edge;
+      c.fill(path, 'evenodd');
+      c.translate(0, -8);
+      c.fillStyle = face;
+      c.fill(path, 'evenodd');
       c.restore();
     }
+    phrase(insert, -254 - spread, ice, '#1659c6');
+    phrase(start, 8 + spread, amber, '#ab361c');
     c.restore();
   }
 

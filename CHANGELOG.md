@@ -1,5 +1,10 @@
 # 版本记录
 
+## 未发布
+
+- 片头主标保留 ARCADE ZERO，下方使用口号「INSERT IDEA. PRESS START.」。投币动画和五音动机保持不变。
+- 试听页移除额外的按钮和文字提示，仍可点击画面或按回车重播。
+
 ## 4.2.0 · ARCADE ZERO
 
 首次以独立 Skill 发布，调用名为 `arcade-zero`。

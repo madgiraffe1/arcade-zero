@@ -1,50 +1,51 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARCADE ZERO · 零号机厅</title>
+<title>ARCADE ZERO</title>
 <link rel="icon" href="data:,">
 <style>
-* {box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:#010310;overflow:hidden}
-main{width:min(100vw,177.778svh);position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
-canvas{width:100%;height:100%;display:block}
-button{cursor:pointer;position:absolute;inset:0;background:none;border:none;padding:0;color:white;text-align:center;touch-action:manipulation}
-button:focus-visible{outline:2px solid #82dfff;outline-offset:-2px}
-strong,span{display:block;position:absolute;width:100%;left:0;text-align:center}
-strong{top:76.5%;font:900 clamp(14px,2.2cqw,43px)/1.2 monospace;letter-spacing:0.16em;color:#ffdd50;text-shadow:0 0.14em #ac3424}
-span{top:84%;letter-spacing:.18em;font:600 clamp(10px,1.3cqw,25px)/1.2 system-ui,sans-serif;color:#d7eaff}
-button:hover strong{color:#fffbc4}
+  html, body, main { margin: 0; width: 100%; height: 100%; background: #010310; overflow: hidden }
+  main { position: relative }
+  canvas { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; touch-action: manipulation }
+  #poster:focus-visible { outline: 2px solid #82dfff; outline-offset: -2px }
 </style>
 </head>
 <body>
-<main aria-label="零号机厅开机动画">
-<canvas id="poster" width="1920" height="1080" aria-label="ARCADE ZERO · 零号机厅"></canvas>
-<button type="button" id="play" autofocus>
-  <strong>▶ INSERT IDEA. PRESS START.</strong>
-  <span>点击或按回车 · 有声开机</span>
-</button>
+<main>
+  <canvas id="poster" width="1920" height="1080" role="button" tabindex="0" aria-label="ARCADE ZERO. INSERT IDEA. PRESS START."></canvas>
 </main>
 <script type="module">
 import { createLogoRenderer } from '../kit/boot/Logo.ts';
 import { playArcadeZero } from '../kit/boot/ArcadeZero.ts';
 
-const screenArea = document.querySelector('main');
-const playButton = document.querySelector('button');
-const picture = createLogoRenderer(document.querySelector('#poster').getContext('2d'));
-picture(1.475);
+const stage = document.querySelector('main');
+const poster = document.querySelector('#poster');
+createLogoRenderer(poster.getContext('2d'))(1.475);
+
 let audio;
-playButton.onclick = async () => {
-  const Player = window.AudioContext || window.webkitAudioContext;
-  if (!audio && Player) audio = new Player();
-  if (audio?.state === 'suspended') audio.resume();
-  playButton.disabled = true;
-  await playArcadeZero(screenArea, audio || null);
-  playButton.querySelector('span').textContent='再次投币 · 点击或按回车重播';
-  playButton.disabled = false;
-  playButton.focus({preventScroll:true});
-};
+let playing = false;
+async function replay() {
+  if (playing) return;
+  playing = true;
+  try {
+    const Player = window.AudioContext || window.webkitAudioContext;
+    if (!audio && Player) audio = new Player();
+    if (audio && audio.state !== 'running') audio.resume();
+    await playArcadeZero(stage, audio || null);
+  } finally {
+    playing = false;
+  }
+}
+poster.addEventListener('click', replay);
+window.addEventListener('keydown', event => {
+  if (event.repeat || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.code === 'Enter' || event.code === 'Space') {
+    event.preventDefault();
+    replay();
+  }
+});
 </script>
 </body>
 </html>
